@@ -9,11 +9,11 @@ export function SafeAreaTopSpacer() {
   return <View pointerEvents="none" style={{ height: top }} />;
 }
 
-export function HomeIndicator() {
+export function HomeIndicator({ backgroundColor = colors.background }: { backgroundColor?: string } = {}) {
   const responsive = useResponsiveMetrics();
 
   return (
-    <View style={[styles.homeArea, { height: responsive.dimension(34), paddingBottom: responsive.dimension(8) }]}>
+    <View style={[styles.homeArea, { height: responsive.dimension(34), paddingBottom: responsive.dimension(8), backgroundColor }]}>
       <View style={styles.homeIndicator} />
     </View>
   );

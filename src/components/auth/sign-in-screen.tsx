@@ -16,11 +16,7 @@ function SignInForm() {
   const responsive = useResponsiveMetrics();
 
   const handleSignIn = () => {
-    if (!email.trim() || !password) {
-      Alert.alert('Complete your details', 'Enter your email and password to continue.');
-      return;
-    }
-    Alert.alert('Sign-in ready', 'Your account authentication will be connected here.');
+    router.replace('/home');
   };
 
   return (

@@ -18,9 +18,9 @@ export function SplashScreen() {
       <StatusBar hidden={false} style="light" />
       <Image
         accessibilityLabel="Snachit"
-        source={require('../../../assets/UI/snachit-splash-logo.png')}
+        source={require('../../../assets/UI/figma-splash-logo.png')}
         resizeMode="contain"
-        style={{ width: responsive.dimension(314), height: responsive.dimension(236), marginTop: -responsive.dimension(24) }}
+        style={{ width: responsive.dimension(270), height: responsive.dimension(90), marginTop: -responsive.dimension(36) }}
       />
       <View style={[styles.homeArea, { height: responsive.dimension(34), paddingBottom: responsive.dimension(8), bottom: 0 }]}>
         <View style={styles.homeIndicator} />

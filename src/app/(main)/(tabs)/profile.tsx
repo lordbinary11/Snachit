@@ -1,5 +1,5 @@
-import { TabPlaceholderScreen } from '@/components/main/tab-placeholder-screen';
+import { ProfileScreen } from '@/components/chat/chat-screens';
 
 export default function ProfileRoute() {
-  return <TabPlaceholderScreen title="Profile" />;
+  return <ProfileScreen />;
 }

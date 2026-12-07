@@ -77,7 +77,7 @@ export function OnboardingScreen() {
         <Pressable onPress={advance} style={[styles.primary, { height: responsive.dimension(48), borderRadius: responsive.dimension(12) }]}><Text style={[styles.primaryText, { fontSize: responsive.fontSize(14) }]}>{last ? 'Get started' : 'Next  →'}</Text></Pressable>
       </View>
       <Text style={[styles.footer, { fontSize: responsive.fontSize(10), marginBottom: responsive.dimension(5) }]}>{last ? 'Next: welcome to Snachit · Create an account or sign in' : 'Good games. Better company.'}</Text>
-      <HomeIndicator />
+      <HomeIndicator backgroundColor="transparent" indicatorColor="#222D40" />
     </View>
   );
 }

@@ -4,6 +4,7 @@ import CrownEmblem from '../../../assets/figma/home-feed-crown-emblem.svg';
 import EllipsisIcon from '../../../assets/figma/home-feed-ellipsis.svg';
 import { fonts } from '@/constants/design';
 import { useResponsiveMetrics } from '@/utils/responsive';
+import { useAppTheme } from '@/theme/theme-provider';
 import { FeedActions } from './feed-actions';
 import { SharedResultCard } from './shared-result-card';
 
@@ -27,32 +28,33 @@ export function PostCard({
   photo, crownAnnouncement = false, crownResult = false, shareAccent = false,
 }: PostCardProps) {
   const { dimension, fontSize } = useResponsiveMetrics();
+  const { colors } = useAppTheme();
 
   return (
-    <View style={[styles.card, { paddingTop: dimension(16), paddingBottom: dimension(24), gap: dimension(crownAnnouncement ? 12 : 0) }]}>
+    <View style={[styles.card, { paddingTop: dimension(16), paddingBottom: dimension(24), gap: dimension(crownAnnouncement ? 12 : 0), backgroundColor: colors.background }]}>
       {crownAnnouncement ? (
         <View style={[styles.announcement, { paddingHorizontal: dimension(20), gap: dimension(6) }]}>
           <CrownEmblem />
-          <Text style={[styles.announcementText, { fontSize: fontSize(10) }]}>A NEW NAME ON THE CROWN</Text>
+          <Text style={[styles.announcementText, { fontSize: fontSize(10), color: colors.ink }]}>A NEW NAME ON THE CROWN</Text>
         </View>
       ) : null}
       <View style={{ gap: dimension(13) }}>
         <View style={[styles.author, { paddingHorizontal: dimension(20), gap: dimension(10) }]}>
           <Image source={avatar} resizeMode="cover" style={{ width: dimension(36), height: dimension(36), borderRadius: dimension(18) }} />
           <View style={styles.identity}>
-            <Text numberOfLines={1} style={[styles.name, { fontSize: fontSize(13), lineHeight: fontSize(19) }]}>{name}</Text>
-            <Text numberOfLines={1} style={[styles.meta, { fontSize: fontSize(11), lineHeight: fontSize(16) }]}>@{handle} · {time}</Text>
+            <Text numberOfLines={1} style={[styles.name, { fontSize: fontSize(13), lineHeight: fontSize(19), color: colors.ink }]}>{name}</Text>
+            <Text numberOfLines={1} style={[styles.meta, { fontSize: fontSize(11), lineHeight: fontSize(16), color: colors.muted }]}>@{handle} · {time}</Text>
           </View>
           <Pressable accessibilityRole="button" accessibilityLabel={`More options for ${name}'s post`} hitSlop={8}>
-            <EllipsisIcon />
+            <EllipsisIcon color={colors.muted} />
           </Pressable>
         </View>
-        <Text style={[styles.message, { paddingHorizontal: dimension(20), fontSize: fontSize(14), lineHeight: fontSize(20) }]}>{message}</Text>
+        <Text style={[styles.message, { paddingHorizontal: dimension(20), fontSize: fontSize(14), lineHeight: fontSize(20), color: colors.ink }]}>{message}</Text>
         {crownResult ? <View style={{ paddingHorizontal: dimension(20) }}><SharedResultCard /></View> : null}
         {photo ? <Image source={photo} resizeMode="cover" style={{ width: '100%', height: dimension(260) }} /> : null}
         <FeedActions likes={likes} comments={comments} reposts={reposts} shareAccent={shareAccent} />
       </View>
-      <View style={styles.divider} />
+      <View style={[styles.divider, { backgroundColor: colors.divider }]} />
     </View>
   );
 }

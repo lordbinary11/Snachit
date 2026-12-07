@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { PageHeader } from '@/components/main/page-header';
 import { fonts } from '@/constants/design';
 import { useResponsiveMetrics } from '@/utils/responsive';
+import { useAppTheme } from '@/theme/theme-provider';
 import {
   CrownDiscovery,
   GameDiscovery,
@@ -17,6 +18,7 @@ import {
 
 export function SearchScreen() {
   const { contentWidth, dimension, fontSize } = useResponsiveMetrics();
+  const { colors } = useAppTheme();
   const insets = useSafeAreaInsets();
   const [category, setCategory] = useState<SearchCategory>('Discover');
   const [query, setQuery] = useState('');
@@ -28,7 +30,7 @@ export function SearchScreen() {
   const hasResults = peopleVisible || gamesVisible || crownsVisible || trendingVisible;
 
   return (
-    <View style={styles.screen}>
+    <View style={[styles.screen, { backgroundColor: colors.background }]}>
       <View pointerEvents="none" style={{ height: Platform.OS === 'web' ? dimension(59) : insets.top }} />
       <PageHeader title="Search" variant="search" />
       <ScrollView style={{ width: contentWidth, flex: 1 }} contentContainerStyle={[styles.content, { paddingHorizontal: dimension(20), paddingTop: dimension(14), paddingBottom: dimension(24), gap: dimension(22), minHeight: dimension(658) }]} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>

@@ -38,7 +38,7 @@ export function CreateAccountScreen() {
         <Text style={[styles.switch, { fontSize: responsive.fontSize(12), marginTop: responsive.dimension(24) }]}>Already have an account? <Text onPress={() => router.replace('/(auth)/sign-in')} style={styles.link}>Sign in</Text></Text>
       </ScrollView>
     </KeyboardAvoidingView>
-    <HomeIndicator />
+    <HomeIndicator backgroundColor="transparent" indicatorColor="#222D40" />
   </View>;
 }
 

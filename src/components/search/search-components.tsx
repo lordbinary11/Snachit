@@ -7,6 +7,7 @@ import SearchIcon from '../../../assets/figma/search-input-icon.svg';
 import TrendingIcon from '../../../assets/figma/search-trending-up.svg';
 import { fonts } from '@/constants/design';
 import { useResponsiveMetrics } from '@/utils/responsive';
+import { useAppTheme } from '@/theme/theme-provider';
 
 export type SearchCategory = 'Discover' | 'People' | 'Games' | 'Crowns';
 
@@ -14,17 +15,18 @@ const categories: SearchCategory[] = ['Discover', 'People', 'Games', 'Crowns'];
 
 export function SearchField({ value, onChangeText }: { value: string; onChangeText: (text: string) => void }) {
   const { dimension, fontSize } = useResponsiveMetrics();
+  const { colors } = useAppTheme();
   return (
-    <View style={[styles.searchField, { height: dimension(46), paddingHorizontal: dimension(14), gap: dimension(10), borderRadius: dimension(12) }]}>
-      <SearchIcon />
+    <View style={[styles.searchField, { height: dimension(46), paddingHorizontal: dimension(14), gap: dimension(10), borderRadius: dimension(12), backgroundColor: colors.field }]}>
+      <SearchIcon color={colors.muted} />
       <TextInput
         accessibilityLabel="Search people, games, and crowns"
         autoCapitalize="none"
         onChangeText={onChangeText}
         placeholder="Search people, games, crowns"
-        placeholderTextColor="#747985"
+        placeholderTextColor={colors.muted}
         returnKeyType="search"
-        style={[styles.input, { fontSize: fontSize(13), lineHeight: fontSize(19) }]}
+        style={[styles.input, { fontSize: fontSize(13), lineHeight: fontSize(19), color: colors.ink }]}
         value={value}
       />
     </View>
@@ -33,13 +35,14 @@ export function SearchField({ value, onChangeText }: { value: string; onChangeTe
 
 export function SearchCategories({ selected, onSelect }: { selected: SearchCategory; onSelect: (category: SearchCategory) => void }) {
   const { dimension, fontSize } = useResponsiveMetrics();
+  const { colors } = useAppTheme();
   return (
-    <View style={[styles.categories, { height: dimension(44), padding: dimension(4), borderRadius: dimension(99) }]}>
+    <View style={[styles.categories, { height: dimension(44), padding: dimension(4), borderRadius: dimension(99), backgroundColor: colors.field }]}>
       {categories.map((category) => {
         const active = selected === category;
         return (
-          <Pressable key={category} accessibilityRole="tab" accessibilityState={{ selected: active }} onPress={() => onSelect(category)} style={[styles.category, { borderRadius: dimension(99), backgroundColor: active ? '#222D40' : '#FFFEFA' }]}>
-            <Text style={{ fontFamily: active ? fonts.semibold : fonts.regular, fontSize: fontSize(11), color: active ? '#FFFFFF' : '#737883' }}>{category}</Text>
+          <Pressable key={category} accessibilityRole="tab" accessibilityState={{ selected: active }} onPress={() => onSelect(category)} style={[styles.category, { borderRadius: dimension(99), backgroundColor: active ? colors.ink : colors.surface }]}>
+            <Text style={{ fontFamily: active ? fonts.semibold : fonts.regular, fontSize: fontSize(11), color: active ? colors.background : colors.muted }}>{category}</Text>
           </Pressable>
         );
       })}
@@ -49,10 +52,11 @@ export function SearchCategories({ selected, onSelect }: { selected: SearchCateg
 
 export function SearchSectionTitle({ title, action }: { title: string; action?: string }) {
   const { fontSize } = useResponsiveMetrics();
+  const { colors } = useAppTheme();
   return (
     <View style={styles.sectionTitle}>
-      <Text style={[styles.heading, { fontSize: fontSize(20), lineHeight: fontSize(26) }]}>{title}</Text>
-      {action ? <Pressable accessibilityRole="button"><Text style={[styles.sectionAction, { fontSize: fontSize(11) }]}>{action}</Text></Pressable> : null}
+      <Text style={[styles.heading, { fontSize: fontSize(20), lineHeight: fontSize(26), color: colors.ink }]}>{title}</Text>
+      {action ? <Pressable accessibilityRole="button"><Text style={[styles.sectionAction, { fontSize: fontSize(11), color: colors.coral }]}>{action}</Text></Pressable> : null}
     </View>
   );
 }
@@ -64,20 +68,21 @@ const people = [
 
 export function PeopleToPlayWith() {
   const { dimension, fontSize } = useResponsiveMetrics();
+  const { colors } = useAppTheme();
   const [following, setFollowing] = useState<Record<string, boolean>>({});
 
   return (
     <View style={[styles.section, { gap: dimension(14) }]}>
       <SearchSectionTitle title="People to play with" action="See all" />
-      <View style={[styles.peopleCard, { padding: dimension(16), borderRadius: dimension(18), gap: dimension(12) }]}>
+      <View style={[styles.peopleCard, { padding: dimension(16), borderRadius: dimension(18), gap: dimension(12), backgroundColor: colors.surface }]}>
         {people.map((person) => {
           const isFollowing = !!following[person.name];
           return (
             <View key={person.name} style={[styles.personRow, { gap: dimension(10) }]}>
               <Image source={person.image} resizeMode="cover" style={{ width: dimension(40), height: dimension(40), borderRadius: dimension(20) }} />
               <View style={styles.identity}>
-                <Text numberOfLines={1} style={[styles.personName, { fontSize: fontSize(13), lineHeight: fontSize(20) }]}>{person.name}</Text>
-                <Text numberOfLines={1} style={[styles.personMeta, { fontSize: fontSize(11), lineHeight: fontSize(17) }]}>{person.meta}</Text>
+                <Text numberOfLines={1} style={[styles.personName, { fontSize: fontSize(13), lineHeight: fontSize(20), color: colors.ink }]}>{person.name}</Text>
+                <Text numberOfLines={1} style={[styles.personMeta, { fontSize: fontSize(11), lineHeight: fontSize(17), color: colors.muted }]}>{person.meta}</Text>
               </View>
               <Pressable accessibilityRole="button" accessibilityState={{ selected: isFollowing }} onPress={() => setFollowing((current) => ({ ...current, [person.name]: !current[person.name] }))}>
                 <Text style={[styles.follow, { fontSize: fontSize(12) }]}>{isFollowing ? 'Following' : 'Follow'}</Text>
@@ -92,16 +97,17 @@ export function PeopleToPlayWith() {
 
 export function GameDiscovery() {
   const { dimension, fontSize } = useResponsiveMetrics();
+  const { colors } = useAppTheme();
   return (
     <View style={[styles.section, { gap: dimension(14) }]}>
       <SearchSectionTitle title="Find your game" action="All games" />
-      <View style={[styles.gameCard, { padding: dimension(16), borderRadius: dimension(18) }]}>
+      <View style={[styles.gameCard, { padding: dimension(16), borderRadius: dimension(18), backgroundColor: colors.field }]}>
         <View style={[styles.gameRow, { gap: dimension(14) }]}>
           <Image source={require('../../../assets/figma/search-game-chess.png')} resizeMode="cover" style={{ width: dimension(84), height: dimension(92), borderRadius: dimension(8) }} />
           <View style={styles.gameInfo}>
-            <Text style={[styles.gameName, { fontSize: fontSize(20), lineHeight: fontSize(29) }]}>Chess</Text>
-            <Text style={[styles.gameDescription, { fontSize: fontSize(12), lineHeight: fontSize(17) }]}>A classic. One move ahead.</Text>
-            <Text style={[styles.gameMeta, { fontSize: fontSize(10), lineHeight: fontSize(15) }]}>2 players · 3–10 min</Text>
+            <Text style={[styles.gameName, { fontSize: fontSize(20), lineHeight: fontSize(29), color: colors.ink }]}>Chess</Text>
+            <Text style={[styles.gameDescription, { fontSize: fontSize(12), lineHeight: fontSize(17), color: colors.muted }]}>A classic. One move ahead.</Text>
+            <Text style={[styles.gameMeta, { fontSize: fontSize(10), lineHeight: fontSize(15), color: colors.muted }]}>2 players · 3–10 min</Text>
           </View>
           <Pressable accessibilityRole="button" style={[styles.playButton, { height: dimension(34), paddingHorizontal: dimension(14), borderRadius: dimension(8) }]}>
             <Text style={[styles.playText, { fontSize: fontSize(12) }]}>Play</Text>
@@ -114,18 +120,19 @@ export function GameDiscovery() {
 
 export function CrownDiscovery() {
   const { dimension, fontSize } = useResponsiveMetrics();
+  const { colors } = useAppTheme();
   return (
     <View style={[styles.section, { gap: dimension(14) }]}>
       <SearchSectionTitle title="Crowns worth chasing" />
-      <Pressable accessibilityRole="button" style={[styles.crownCard, { padding: dimension(14), borderRadius: dimension(18), gap: dimension(12) }]}>
+      <Pressable accessibilityRole="button" style={[styles.crownCard, { padding: dimension(14), borderRadius: dimension(18), gap: dimension(12), backgroundColor: colors.surface }]}>
         <View style={[styles.crownIconBox, { width: dimension(44), height: dimension(44), borderRadius: dimension(8) }]}>
-          <CrownIcon />
+          <CrownIcon color={colors.ink} />
         </View>
         <View style={styles.crownInfo}>
-          <Text numberOfLines={1} style={[styles.crownName, { fontSize: fontSize(19), lineHeight: fontSize(27) }]}>The Weekly Mind</Text>
-          <Text numberOfLines={1} style={[styles.crownMeta, { fontSize: fontSize(11), lineHeight: fontSize(16) }]}>Chess · Held by Leo Martins</Text>
+          <Text numberOfLines={1} style={[styles.crownName, { fontSize: fontSize(19), lineHeight: fontSize(27), color: colors.ink }]}>The Weekly Mind</Text>
+          <Text numberOfLines={1} style={[styles.crownMeta, { fontSize: fontSize(11), lineHeight: fontSize(16), color: colors.muted }]}>Chess · Held by Leo Martins</Text>
         </View>
-        <ChevronIcon />
+        <ChevronIcon color={colors.muted} />
       </Pressable>
     </View>
   );
@@ -133,10 +140,11 @@ export function CrownDiscovery() {
 
 export function TrendingSearch() {
   const { dimension, fontSize } = useResponsiveMetrics();
+  const { colors } = useAppTheme();
   return (
     <View style={[styles.trending, { gap: dimension(8) }]}>
-      <TrendingIcon />
-      <Text style={[styles.trendingText, { fontSize: fontSize(11), lineHeight: fontSize(17) }]}>Trending: Weekend Open · Speed Chess</Text>
+      <TrendingIcon color={colors.coral} />
+      <Text style={[styles.trendingText, { fontSize: fontSize(11), lineHeight: fontSize(17), color: colors.muted }]}>Trending: Weekend Open · Speed Chess</Text>
     </View>
   );
 }

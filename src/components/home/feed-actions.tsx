@@ -7,11 +7,13 @@ import SendAccentIcon from '../../../assets/figma/home-feed-send-accent.svg';
 import SendDefaultIcon from '../../../assets/figma/home-feed-send-default.svg';
 import { fonts } from '@/constants/design';
 import { useResponsiveMetrics } from '@/utils/responsive';
+import { useAppTheme } from '@/theme/theme-provider';
 
 type FeedActionsProps = { likes: string; comments: string; reposts: string; shareAccent?: boolean };
 
 export function FeedActions({ likes, comments, reposts, shareAccent = false }: FeedActionsProps) {
   const { fontSize, dimension } = useResponsiveMetrics();
+  const { colors } = useAppTheme();
   const ShareIcon = shareAccent ? SendAccentIcon : SendDefaultIcon;
   const actions = [
     { Icon: HeartIcon, count: likes, label: 'Like' },
@@ -24,14 +26,14 @@ export function FeedActions({ likes, comments, reposts, shareAccent = false }: F
       {actions.map(({ Icon, count, label }) => (
         <Pressable key={label} accessibilityRole="button" accessibilityLabel={`${label}, ${count}`} style={[styles.action, { gap: dimension(6), minHeight: dimension(32) }]}>
           <View style={[styles.iconSlot, { width: dimension(24), height: dimension(24) }]}>
-            <Icon style={styles.instagramSizeIcon} />
+            <Icon color={colors.muted} style={styles.instagramSizeIcon} />
           </View>
-          <Text style={[styles.count, { fontSize: fontSize(12), lineHeight: fontSize(16) }]}>{count}</Text>
+          <Text style={[styles.count, { fontSize: fontSize(12), lineHeight: fontSize(16), color: colors.muted }]}>{count}</Text>
         </Pressable>
       ))}
       <View style={styles.fill} />
       <Pressable accessibilityRole="button" accessibilityLabel="Share" hitSlop={8} style={[styles.iconSlot, { width: dimension(24), height: dimension(24) }]}>
-        <ShareIcon style={styles.instagramSizeIcon} />
+        <ShareIcon color={shareAccent ? colors.coral : colors.muted} style={styles.instagramSizeIcon} />
       </Pressable>
     </View>
   );

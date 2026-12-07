@@ -2,6 +2,7 @@ import { Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useResponsiveMetrics } from '@/utils/responsive';
+import { useAppTheme } from '@/theme/theme-provider';
 import { CreatePost } from './create-post';
 import { FeedDivider } from './feed-divider';
 import { FeedTabs } from './feed-tabs';
@@ -54,9 +55,10 @@ const posts = [
 
 export function HomeScreen() {
   const { contentWidth, dimension } = useResponsiveMetrics();
+  const { colors } = useAppTheme();
   const insets = useSafeAreaInsets();
   return (
-    <View style={styles.screen}>
+    <View style={[styles.screen, { backgroundColor: colors.background }]}>
       <View pointerEvents="none" style={{ height: Platform.OS === 'web' ? dimension(59) : insets.top }} />
       <HomeHeader />
       <StoryStrip />

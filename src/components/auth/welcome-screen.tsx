@@ -42,7 +42,7 @@ export function WelcomeScreen() {
       <View style={styles.socials}><SocialButton label="Google"><GoogleIcon /></SocialButton><SocialButton label="Apple"><AppleIcon /></SocialButton></View>
       <Text style={[styles.terms, { marginTop: responsive.dimension(22) }]}>By joining, you agree to our Terms of Service{ '\n' }and Privacy Policy. Play fair. Be kind.</Text>
     </ScrollView>
-    <HomeIndicator />
+    <HomeIndicator backgroundColor="transparent" indicatorColor="#222D40" />
   </View>;
 }
 

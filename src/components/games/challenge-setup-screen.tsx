@@ -10,15 +10,17 @@ import CheckIcon from '../../../assets/figma/games-challenge-circle-check.svg';
 import { GameAction, GamePageHeader, GameTopSpace, GameHomeIndicator, GameSectionTitle } from './game-ui';
 import { fonts } from '@/constants/design';
 import { useResponsiveMetrics } from '@/utils/responsive';
+import { useAppTheme } from '@/theme/theme-provider';
 
 type GameChoice = 'Chess' | 'Barricade';
 
 function SettingRow({ label, value, onPress, last = false }: { label: string; value: string; onPress: () => void; last?: boolean }) {
   const { dimension, fontSize } = useResponsiveMetrics();
+  const { colors } = useAppTheme();
   return (
-    <Pressable accessibilityRole="button" onPress={onPress} style={[styles.settingRow, { minHeight: dimension(46), gap: dimension(8), borderBottomWidth: last ? 0 : 1 }]}>
-      <Text style={[styles.settingLabel, { fontSize: fontSize(12) }]}>{label}</Text>
-      <Text style={[styles.settingValue, { fontSize: fontSize(11) }]}>{value}</Text>
+    <Pressable accessibilityRole="button" onPress={onPress} style={[styles.settingRow, { minHeight: dimension(46), gap: dimension(8), borderBottomWidth: last ? 0 : 1, borderBottomColor: colors.divider }]}>
+      <Text style={[styles.settingLabel, { fontSize: fontSize(12), color: colors.ink }]}>{label}</Text>
+      <Text style={[styles.settingValue, { fontSize: fontSize(11), color: colors.muted }]}>{value}</Text>
       <ChevronDown />
     </Pressable>
   );
@@ -26,6 +28,7 @@ function SettingRow({ label, value, onPress, last = false }: { label: string; va
 
 export function ChallengeSetupScreen() {
   const { contentWidth, dimension, fontSize } = useResponsiveMetrics();
+  const { colors: palette } = useAppTheme();
   const params = useLocalSearchParams<{ game?: string }>();
   const [selectedGame, setSelectedGame] = useState<GameChoice>(params.game === 'Barricade' ? 'Barricade' : 'Chess');
   const [opponent, setOpponent] = useState(false);
@@ -37,17 +40,17 @@ export function ChallengeSetupScreen() {
   const colors = ['White', 'Black', 'Random'];
   const visibilities = ['Public · Live cameras', 'Friends · Live cameras', 'Private · No cameras'];
   return (
-    <View style={styles.screen}>
+    <View style={[styles.screen, { backgroundColor: palette.background }]}>
       <GameTopSpace />
       <GamePageHeader title="New challenge" />
       <ScrollView style={{ width: contentWidth, flex: 1 }} contentContainerStyle={{ paddingHorizontal: dimension(20), paddingTop: dimension(14), paddingBottom: dimension(24), gap: dimension(22) }} showsVerticalScrollIndicator={false}>
         <View style={{ gap: dimension(12) }}>
           <Text style={[styles.overline, { fontSize: fontSize(10) }]}>CHALLENGING</Text>
-          <View style={[styles.opponentCard, { padding: dimension(16), borderRadius: dimension(18), gap: dimension(10) }]}>
+          <View style={[styles.opponentCard, { padding: dimension(16), borderRadius: dimension(18), gap: dimension(10), backgroundColor: palette.surface }]}>
             <Image source={require('../../../assets/figma/games-challenge-profile-photo.png')} style={{ width: dimension(40), height: dimension(40), borderRadius: dimension(20) }} />
             <View style={{ flex: 1, gap: dimension(3) }}>
-              <Text style={[styles.opponentName, { fontSize: fontSize(13) }]}>{opponent ? 'Nina Brooks' : 'Leo Martins'}</Text>
-              <Text style={[styles.muted, { fontSize: fontSize(11) }]}>{opponent ? '@ninab · Barricade 1,640' : '@leomartins · Chess 1,824'}</Text>
+              <Text style={[styles.opponentName, { fontSize: fontSize(13), color: palette.ink }]}>{opponent ? 'Nina Brooks' : 'Leo Martins'}</Text>
+              <Text style={[styles.muted, { fontSize: fontSize(11), color: palette.muted }]}>{opponent ? '@ninab · Barricade 1,640' : '@leomartins · Chess 1,824'}</Text>
             </View>
             <Pressable accessibilityRole="button" onPress={() => setOpponent(!opponent)}><Text style={[styles.change, { fontSize: fontSize(12) }]}>Change</Text></Pressable>
           </View>
@@ -59,9 +62,9 @@ export function ChallengeSetupScreen() {
             const selected = selectedGame === game;
             const Icon = game === 'Chess' ? ClubIcon : GridIcon;
             return (
-              <Pressable key={game} accessibilityRole="button" accessibilityState={{ selected }} onPress={() => setSelectedGame(game)} style={[styles.gameOption, { height: dimension(64), padding: dimension(12), borderRadius: dimension(12), gap: dimension(8), backgroundColor: selected ? '#F2E4E5' : '#F7F3EB', borderColor: selected ? '#FF383C' : '#FFFEFA' }]}>
+              <Pressable key={game} accessibilityRole="button" accessibilityState={{ selected }} onPress={() => setSelectedGame(game)} style={[styles.gameOption, { height: dimension(64), padding: dimension(12), borderRadius: dimension(12), gap: dimension(8), backgroundColor: selected ? palette.subtle : palette.field, borderColor: selected ? palette.coral : palette.surface }]}>
                 <Icon />
-                <Text style={[styles.gameOptionLabel, { fontSize: fontSize(12), color: selected ? '#FF383C' : '#737883' }]}>{game}</Text>
+                <Text style={[styles.gameOptionLabel, { fontSize: fontSize(12), color: selected ? palette.coral : palette.muted }]}>{game}</Text>
                 {selected ? <CheckIcon /> : null}
               </Pressable>
             );
@@ -69,26 +72,26 @@ export function ChallengeSetupScreen() {
         </View>
 
         <GameSectionTitle title="Match settings" />
-        <View style={[styles.settingsCard, { paddingHorizontal: dimension(16), paddingVertical: dimension(8), borderRadius: dimension(18) }]}>
+        <View style={[styles.settingsCard, { paddingHorizontal: dimension(16), paddingVertical: dimension(8), borderRadius: dimension(18), backgroundColor: palette.surface }]}>
           <SettingRow label="Time control" value={times[timeIndex]} onPress={() => setTimeIndex((timeIndex + 1) % times.length)} />
           <SettingRow label="Your color" value={colors[colorIndex]} onPress={() => setColorIndex((colorIndex + 1) % colors.length)} />
           <SettingRow label="Visibility" value={visibilities[visibilityIndex]} onPress={() => setVisibilityIndex((visibilityIndex + 1) % visibilities.length)} last />
         </View>
 
         <View style={styles.crownHeading}>
-          <Text style={[styles.sectionHeading, { fontSize: fontSize(20), lineHeight: fontSize(25) }]}>Play for a crown</Text>
+          <Text style={[styles.sectionHeading, { fontSize: fontSize(20), lineHeight: fontSize(25), color: palette.ink }]}>Play for a crown</Text>
           <View style={[styles.optional, { paddingHorizontal: dimension(8), paddingVertical: dimension(6), borderRadius: dimension(4) }]}><Text style={[styles.optionalText, { fontSize: fontSize(9) }]}>OPTIONAL</Text></View>
         </View>
-        <Pressable accessibilityRole="button" accessibilityState={{ selected: crownSelected }} onPress={() => setCrownSelected(!crownSelected)} style={[styles.crownCard, { padding: dimension(16), borderRadius: dimension(18), gap: dimension(12) }]}>
+        <Pressable accessibilityRole="button" accessibilityState={{ selected: crownSelected }} onPress={() => setCrownSelected(!crownSelected)} style={[styles.crownCard, { padding: dimension(16), borderRadius: dimension(18), gap: dimension(12), backgroundColor: palette.field }]}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: dimension(10) }}>
             <CrownIcon />
             <View style={{ flex: 1, gap: dimension(3) }}>
-              <Text style={[styles.opponentName, { fontSize: fontSize(13) }]}>The Weekly Mind</Text>
-              <Text style={[styles.muted, { fontSize: fontSize(11) }]}>You qualified · Championship final</Text>
+              <Text style={[styles.opponentName, { fontSize: fontSize(13), color: palette.ink }]}>The Weekly Mind</Text>
+              <Text style={[styles.muted, { fontSize: fontSize(11), color: palette.muted }]}>You qualified · Championship final</Text>
             </View>
             <CheckIcon />
           </View>
-          <Text style={[styles.crownDescription, { fontSize: fontSize(11), lineHeight: fontSize(16) }]}>Winner takes the crown. A draw keeps it with the reigning holder. Both players must confirm.</Text>
+          <Text style={[styles.crownDescription, { fontSize: fontSize(11), lineHeight: fontSize(16), color: palette.muted }]}>Winner takes the crown. A draw keeps it with the reigning holder. Both players must confirm.</Text>
         </Pressable>
       </ScrollView>
       <View style={{ width: contentWidth, paddingHorizontal: dimension(20), paddingVertical: dimension(8) }}>

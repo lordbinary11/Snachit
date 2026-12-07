@@ -6,6 +6,7 @@ import NotificationsCheck from '../../../assets/figma/notifications-check-check.
 import SearchBack from '../../../assets/figma/search-back.svg';
 import SearchMore from '../../../assets/figma/search-more.svg';
 import { useResponsiveMetrics } from '@/utils/responsive';
+import { useAppTheme } from '@/theme/theme-provider';
 
 type PageHeaderProps = {
   title: string;
@@ -15,21 +16,22 @@ type PageHeaderProps = {
 
 export function PageHeader({ title, variant, onMarkAllRead }: PageHeaderProps) {
   const { contentWidth, dimension, fontSize } = useResponsiveMetrics();
+  const { colors } = useAppTheme();
   const BackIcon = variant === 'search' ? SearchBack : NotificationsBack;
   const RightIcon = variant === 'search' ? SearchMore : NotificationsCheck;
 
   return (
-    <View style={[styles.bar, { width: contentWidth, height: dimension(58), paddingHorizontal: dimension(20), gap: dimension(12) }]}>
+    <View style={[styles.bar, { width: contentWidth, height: dimension(58), paddingHorizontal: dimension(20), gap: dimension(12), backgroundColor: colors.background }]}>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel="Back"
         hitSlop={10}
         onPress={() => (router.canGoBack() ? router.back() : router.replace('/home'))}
       >
-        <BackIcon />
+        <BackIcon color={colors.ink} />
       </Pressable>
       <View style={[styles.titleArea, { paddingHorizontal: dimension(20) }]}>
-        <Text style={[styles.title, { fontSize: fontSize(22), lineHeight: fontSize(32) }]}>{title}</Text>
+        <Text style={[styles.title, { fontSize: fontSize(22), lineHeight: fontSize(32), color: colors.ink }]}>{title}</Text>
       </View>
       <Pressable
         accessibilityRole="button"
@@ -37,7 +39,7 @@ export function PageHeader({ title, variant, onMarkAllRead }: PageHeaderProps) {
         hitSlop={10}
         onPress={onMarkAllRead}
       >
-        <RightIcon />
+        <RightIcon color={colors.ink} />
       </Pressable>
     </View>
   );

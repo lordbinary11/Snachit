@@ -1,5 +1,5 @@
-import { TabPlaceholderScreen } from '@/components/main/tab-placeholder-screen';
+import { ArenaScreen } from '@/components/arena/arena-screens';
 
 export default function ArenaRoute() {
-  return <TabPlaceholderScreen title="Arena" />;
+  return <ArenaScreen />;
 }

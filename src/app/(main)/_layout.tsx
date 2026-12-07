@@ -10,6 +10,11 @@ export default function MainLayout() {
       <Stack.Screen name="camera-setup" options={gamePageOptions} />
       <Stack.Screen name="live-chess" options={gamePageOptions} />
       <Stack.Screen name="game-result" options={gamePageOptions} />
+      <Stack.Screen name="crown-details" options={gamePageOptions} />
+      <Stack.Screen name="tournament-bracket" options={gamePageOptions} />
+      <Stack.Screen name="arena-live-match" options={gamePageOptions} />
+      <Stack.Screen name="chat/[id]" options={gamePageOptions} />
+      <Stack.Screen name="settings" options={gamePageOptions} />
     </Stack>
   );
 }

@@ -108,7 +108,7 @@ export function SignInScreen() {
           <CommunityFooter />
         </ScrollView>
       </KeyboardAvoidingView>
-      <HomeIndicator />
+      <HomeIndicator backgroundColor="transparent" indicatorColor="#222D40" />
     </View>
   );
 }

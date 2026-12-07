@@ -13,6 +13,7 @@ import ActiveUserIcon from '../../../assets/figma/home-tab-user-active.svg';
 import { HomeIndicator } from '@/components/auth/status-bar';
 import { fonts } from '@/constants/design';
 import { useResponsiveMetrics } from '@/utils/responsive';
+import { useAppTheme } from '@/theme/theme-provider';
 
 const tabs = [
   { label: 'Feed', routeName: 'home', Icon: HouseIcon, ActiveIcon: ActiveHouseIcon },
@@ -29,9 +30,10 @@ type HomeFooterProps = {
 
 export function HomeFooter({ state, onNavigate }: HomeFooterProps) {
   const { dimension, fontSize } = useResponsiveMetrics();
+  const { colors } = useAppTheme();
   const activeRouteName = state.routes[state.index]?.name;
   return (
-    <View style={[styles.footer, { paddingTop: dimension(12) }]}>
+    <View style={[styles.footer, { paddingTop: dimension(12), backgroundColor: colors.surface, borderTopColor: colors.divider }]}>
       <View style={styles.tabs}>
         {tabs.map(({ label, routeName, Icon, ActiveIcon, medium }) => {
           const selected = routeName === activeRouteName;
@@ -46,13 +48,13 @@ export function HomeFooter({ state, onNavigate }: HomeFooterProps) {
               onPress={() => route && onNavigate(route.key)}
               style={[styles.tab, { gap: dimension(4) }]}
             >
-              <SelectedIcon />
-              <Text style={[styles.label, { fontSize: fontSize(10), lineHeight: fontSize(15), color: selected ? '#FC3844' : '#747985', fontFamily: medium ? fonts.semibold : fonts.regular }]}>{label}</Text>
+              <SelectedIcon color={selected ? colors.coral : colors.muted} />
+              <Text style={[styles.label, { fontSize: fontSize(10), lineHeight: fontSize(15), color: selected ? colors.coral : colors.muted, fontFamily: medium ? fonts.semibold : fonts.regular }]}>{label}</Text>
             </Pressable>
           );
         })}
       </View>
-      <HomeIndicator backgroundColor="#FFFEFA" />
+      <HomeIndicator backgroundColor={colors.surface} />
     </View>
   );
 }

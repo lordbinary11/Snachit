@@ -1,0 +1,345 @@
+# Use cases
+
+The following catalog tracks the complete functional ID ranges from the implementation brief. Descriptions are taken from the detailed use-case list where available; journey headings are used for IDs that describe larger multi-step flows. Current implementation status is tracked in TEST_COVERAGE.md.
+
+## F
+- **F01** — View Home Feed.
+- **F02** — Switch between For You, Friends, Challenges, and Live filters.
+- **F03** — Open post details.
+- **F04** — Like and unlike posts.
+- **F05** — Comment on posts.
+- **F06** — Reply to comments.
+- **F07** — Repost content.
+- **F08** — Share content externally using simulated or native browser sharing.
+- **F09** — Create text and supported image posts.
+- **F10** — Edit and delete owned posts.
+- **F11** — Open the author's profile.
+- **F12** — Follow and unfollow users.
+- **F13** — Discover social challenges in Feed.
+- **F14** — Join or decline an available challenge.
+- **F15** — View challenge participants.
+- **F16** — View challenge progress.
+- **F17** — View completed experience results.
+- **F18** — Discover and open live matches.
+- **F19** — Open crown victory announcements.
+- **F20** — Open unified Create menu.
+- **F21** — Open My Activity.
+- **F22** — Discover Circle activities.
+- **F23** — Save and unsave content.
+- **F24** — Hide or report content.
+- **F25** — Create and publish a post
+- **F26** — Create a social challenge
+- **F27** — Join an experience
+- **F28** — Voting experience
+- **F29** — Repeat experience
+- **F30** — External sharing
+
+## G
+- **G01** — Open Games Lobby.
+- **G02** — View game details.
+- **G03** — Select Chess or Barricade.
+- **G04** — Choose opponent.
+- **G05** — Configure match conditions.
+- **G06** — Send challenge.
+- **G07** — Receive challenge.
+- **G08** — Accept challenge.
+- **G09** — Decline challenge.
+- **G10** — Cancel pending challenge.
+- **G11** — Open waiting room.
+- **G12** — Set player readiness.
+- **G13** — Start casual match.
+- **G14** — Make simulated moves.
+- **G15** — View match timer when enabled.
+- **G16** — Offer draw.
+- **G17** — Accept or decline draw.
+- **G18** — Resign.
+- **G19** — Finish match.
+- **G20** — View result.
+- **G21** — Request rematch.
+- **G22** — View match history.
+- **G23** — View rivalry record.
+- **G24** — Share result.
+- **G25** — Initiate challenge from profile or chat.
+- **G26** — Enter qualification match from Arena.
+- **G27** — Enter crown championship match.
+- **G28** — Spectate eligible match.
+- **G29** — Report cheating or abuse.
+- **G30** — Casual challenge journey
+- **G31** — Incoming challenges
+- **G32** — Simulated gameplay
+- **G33** — Rivalries
+- **G34** — Competition-linked matches
+
+## A
+- **A01** — Open Arena.
+- **A02** — Browse official crowns.
+- **A03** — Browse community crowns.
+- **A04** — Filter crowns.
+- **A05** — Search crowns.
+- **A06** — View Crown Details.
+- **A07** — View reigning holder.
+- **A08** — View leaderboards.
+- **A09** — View qualification requirements.
+- **A10** — Register for Open qualification.
+- **A11** — Withdraw where permitted.
+- **A12** — Complete preliminary qualification.
+- **A13** — View qualification rankings.
+- **A14** — Enter the 16-player knockout bracket.
+- **A15** — View Tournament Bracket.
+- **A16** — Open tournament match details.
+- **A17** — Play simulated tournament match.
+- **A18** — Advance to next round.
+- **A19** — Become official challenger.
+- **A20** — View championship schedule.
+- **A21** — Enter pre-match setup.
+- **A22** — Play Crown Final.
+- **A23** — Watch Crown Final.
+- **A24** — Snatch crown after valid victory.
+- **A25** — Defend crown successfully.
+- **A26** — View crown ownership history.
+- **A27** — Issue eligible optional challenge.
+- **A28** — Accept or decline optional challenge.
+- **A29** — Handle mandatory championship defense.
+- **A30** — Vacate crown.
+- **A31** — View upcoming championship.
+- **A32** — Create Community Crown.
+- **A33** — Manage Community Crown.
+- **A34** — Join Community Crown.
+- **A35** — Confirm authorized community result.
+- **A36** — Share crown or victory.
+- **A37** — View crown history on profiles.
+- **A38** — Report competition dispute.
+- **A39** — Complete flagship championship
+- **A40** — Successful defense
+- **A41** — Missed defense
+- **A42** — Community crown lifecycle
+- **A43** — Spectator championship
+
+## C
+- **C01** — Open Chat Inbox.
+- **C02** — Search conversations.
+- **C03** — Start conversation.
+- **C04** — Send text.
+- **C05** — Attach local image preview.
+- **C06** — View history.
+- **C07** — View unread messages.
+- **C08** — Mark conversation read.
+- **C09** — Open sender profile.
+- **C10** — Share experience card.
+- **C11** — Share game invitation.
+- **C12** — Accept invitation.
+- **C13** — Decline invitation.
+- **C14** — Share personal snatch.
+- **C15** — Open accepted snatch conversation.
+- **C16** — Share crown championship.
+- **C17** — Share result.
+- **C18** — React to message.
+- **C19** — Delete own message.
+- **C20** — Mute conversation.
+- **C21** — Block user.
+- **C22** — Report conversation.
+- **C23** — View shared activities.
+- **C24** — Return to Inbox.
+- **C25** — Direct conversation
+- **C26** — Game invitation in chat
+- **C27** — Personal Snatch follow-up
+
+## P
+- **P01** — View own profile.
+- **P02** — Edit profile.
+- **P03** — Change avatar using local preview.
+- **P04** — Edit bio and interests.
+- **P05** — View other profiles.
+- **P06** — Follow/unfollow.
+- **P07** — View followers/following.
+- **P08** — Message user.
+- **P09** — Challenge user.
+- **P10** — Open Snatch selection.
+- **P11** — View personal snatches.
+- **P12** — Create personal snatch.
+- **P13** — Edit personal snatch.
+- **P14** — Pause/archive personal snatch.
+- **P15** — Review incoming requests.
+- **P16** — Accept request.
+- **P17** — Decline request.
+- **P18** — View outgoing requests.
+- **P19** — View owned crowns.
+- **P20** — View former crowns.
+- **P21** — View game statistics.
+- **P22** — View rivalry history.
+- **P23** — View social challenge history.
+- **P24** — View Circles.
+- **P25** — View saved content.
+- **P26** — View own posts.
+- **P27** — Share profile.
+- **P28** — Manage privacy.
+- **P29** — Manage notification preferences.
+- **P30** — Open account settings.
+- **P31** — Block/unblock.
+- **P32** — Report user.
+- **P33** — Open demo controls.
+- **P34** — Simulated sign-out.
+- **P35** — Create Personal Snatch
+- **P36** — Snatch another user
+- **P37** — Accept request
+
+## CR
+- **CR01** — View My Circles.
+- **CR02** — Discover public Circles.
+- **CR03** — Create Circle.
+- **CR04** — Edit Circle.
+- **CR05** — Set privacy.
+- **CR06** — Invite members.
+- **CR07** — Accept/decline invitation.
+- **CR08** — View members.
+- **CR09** — Remove member with appropriate permission.
+- **CR10** — Leave Circle.
+- **CR11** — View Circle activities.
+- **CR12** — Create Circle challenge.
+- **CR13** — Join Circle challenge.
+- **CR14** — View upcoming activities.
+- **CR15** — View Circle history.
+- **CR16** — Repeat Circle challenge.
+- **CR17** — View Circle rivalries.
+- **CR18** — View Circle crowns.
+- **CR19** — Share invitation.
+- **CR20** — Report Circle.
+- **CR21** — Archive Circle.
+- **CR22** — Full Circle lifecycle
+
+## O
+- **O01** — Open app.
+- **O02** — View onboarding.
+- **O03** — Skip onboarding.
+- **O04** — Simulate account creation.
+- **O05** — Simulate sign-in.
+- **O06** — Simulate verification.
+- **O07** — Simulate credential recovery.
+- **O08** — Set up profile.
+- **O09** — Choose interests.
+- **O10** — Find/invite friends.
+- **O11** — Enter Feed.
+- **O12** — Sign out.
+
+## U
+- **U01** — Open Create menu.
+- **U02** — Create Post.
+- **U03** — Create Social Challenge.
+- **U04** — Create Personal Snatch.
+- **U05** — Create Game Challenge.
+- **U06** — Create Circle.
+- **U07** — Create Community Crown.
+- **U08** — Save draft where supported.
+- **U09** — Cancel creation.
+- **U10** — Preview content before publishing.
+
+## S
+- **S01** — Search users.
+- **S02** — Search social challenges.
+- **S03** — Search games.
+- **S04** — Search crowns.
+- **S05** — Search Circles.
+- **S06** — Search live matches.
+- **S07** — Apply filters.
+- **S08** — Open selected result.
+- **S09** — View recent searches.
+- **S10** — Clear search history.
+
+## N
+- **N01** — New follower.
+- **N02** — Post interaction.
+- **N03** — Personal Snatch request.
+- **N04** — Personal Snatch accepted.
+- **N05** — Personal Snatch declined.
+- **N06** — Game challenge received.
+- **N07** — Game challenge accepted.
+- **N08** — Social challenge invitation.
+- **N09** — Registration update.
+- **N10** — Upcoming experience reminder.
+- **N11** — New chat message.
+- **N12** — Tournament qualification.
+- **N13** — Championship scheduled.
+- **N14** — Championship beginning.
+- **N15** — Crown won or defended.
+- **N16** — Circle invitation.
+- **N17** — Circle activity created.
+- **N18** — Activity completed.
+- **N19** — Report outcome.
+
+## M
+- **M01** — View outgoing pending requests.
+- **M02** — View incoming invitations.
+- **M03** — View upcoming activities.
+- **M04** — View active experiences.
+- **M05** — Open activity details.
+- **M06** — Withdraw from eligible activity.
+- **M07** — View completed experiences.
+- **M08** — View game and crown commitments.
+- **M09** — Repeat completed activity.
+- **M10** — Share outcome.
+- **M11** — Manage organized activities.
+- **M12** — Filter by status or category.
+
+## L
+- **L01** — Enter pre-match setup.
+- **L02** — View match and opponent details.
+- **L03** — Preview simulated player camera.
+- **L04** — Toggle camera.
+- **L05** — Toggle microphone.
+- **L06** — View readiness.
+- **L07** — Confirm ready.
+- **L08** — Enter match.
+- **L09** — Play simulated game.
+- **L10** — View timer and match status.
+- **L11** — Resign or complete match.
+- **L12** — View result.
+- **L13** — Discover live match.
+- **L14** — Open viewer.
+- **L15** — View dual player cameras.
+- **L16** — Watch synchronized simulated board.
+- **L17** — Switch to board-only mode.
+- **L18** — Read spectator chat.
+- **L19** — Send permitted chat messages.
+- **L20** — React.
+- **L21** — View simulated spectator count.
+- **L22** — Share match.
+- **L23** — Hide/report abusive chat.
+- **L24** — View match-ended state.
+- **L25** — Open result or crown details.
+- **L26** — View simulated replay where available.
+- **L27** — View match status.
+- **L28** — Review chat reports.
+- **L29** — Hide or remove abusive messages.
+- **L30** — Resolve simulated interruption/dispute.
+- **L31** — Confirm results with appropriate demo authority.
+
+## X
+- **X01** — Block user.
+- **X02** — Unblock user.
+- **X03** — Report post.
+- **X04** — Report Personal Snatch.
+- **X05** — Report chat.
+- **X06** — Report cheating.
+- **X07** — Report live chat.
+- **X08** — Change profile visibility.
+- **X09** — Change challenge audience.
+- **X10** — Configure messaging permissions.
+- **X11** — Manage incoming snatch requests.
+- **X12** — Withdraw from experience.
+- **X13** — Dispute game result.
+- **X14** — Resolve moderation report through authorized demo role.
+- **X15** — Simulate account deactivation/deletion.
+
+## AD
+- **AD01** — View platform activity.
+- **AD02** — Review reported posts/users.
+- **AD03** — Review personal snatch reports.
+- **AD04** — Moderate live chat.
+- **AD05** — Review cheating complaints.
+- **AD06** — Resolve tournament disputes.
+- **AD07** — Create/manage official crowns.
+- **AD08** — Configure championship rules.
+- **AD09** — Manage vacant crowns.
+- **AD10** — Suspend prohibited users/content.
+- **AD11** — Review community crown reports.
+- **AD12** — View engagement metrics.

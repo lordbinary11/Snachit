@@ -1,0 +1,22 @@
+name: snachit
+services:
+  postgres:
+    container_name: snachit-db
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-snachit}
+      POSTGRES_USER: ${POSTGRES_USER:-snachit}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-only-change-me}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - snachit-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-snachit} -d ${POSTGRES_DB:-snachit}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  snachit-postgres:
